@@ -1,15 +1,18 @@
 """Tiny job feed for freshers. Read data/jobs.json, clean it, and filter it."""
-import json, re
+import json, os, re
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 CITY_ALIASES = {"bangalore": "Bengaluru", "gurgaon": "Gurugram", "delhi": "New Delhi", "navi mumbai": "Mumbai"}
+
+# data/jobs.json next to this package, so load() works from any working directory.
+DEFAULT_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "jobs.json")
 
 # Query params that only track where a click came from; they do not make a different post.
 TRACKING_PARAMS = {"gclid", "fbclid"}
 
 
-def load(path="data/jobs.json"):
-    with open(path) as f:
+def load(path=DEFAULT_PATH):
+    with open(path, encoding="utf-8") as f:
         return json.load(f)
 
 
