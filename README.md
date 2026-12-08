@@ -1,5 +1,7 @@
 # job-feed-starter (practice repo for a hiring task)
 
+**Live API:** https://job-feed-repo.vercel.app/jobs?city=Pune&q=analyst
+
 A small Python job feed. `jobfeed/feed.py` cleans `data/jobs.json` (325 fictional posts) into a fresher-only feed.
 Run the tests: `pip install pytest && pytest -q`. All tests pass now; see `NOTES.md` for what was fixed.
 
