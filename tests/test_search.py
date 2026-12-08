@@ -46,3 +46,18 @@ def test_endpoint_route():
     status, body = route("/jobs?city=Pune&q=analyst")
     assert status == 200 and body == search(JOBS, city="Pune", role_contains="analyst")
     assert route("/nope")[0] == 404
+
+
+def test_root_shows_usage():
+    status, body = route("/")
+    assert status == 200 and body["example"] == "/jobs?city=Pune&q=analyst"
+
+
+def test_wsgi_app_matches_route():
+    import json
+    from server import app
+    seen = {}
+    environ = {"PATH_INFO": "/jobs", "QUERY_STRING": "city=Pune&q=analyst", "REQUEST_METHOD": "GET"}
+    body = b"".join(app(environ, lambda status, headers: seen.update(status=status)))
+    assert seen["status"] == "200 OK"
+    assert json.loads(body) == search(JOBS, city="Pune", role_contains="analyst")

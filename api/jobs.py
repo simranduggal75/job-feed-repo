@@ -1,7 +1,11 @@
-# Vercel entry point: Vercel's Python runtime looks for a class named `handler`.
+# Vercel entry point for /api/jobs: Vercel needs a class literally named `handler` in this file.
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from server import Handler as handler  # noqa: E402,F401
+from server import Handler  # noqa: E402
+
+
+class handler(Handler):
+    pass

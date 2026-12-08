@@ -7,4 +7,4 @@ Run the tests: `pip install pytest && pytest -q`. All tests pass now; see `NOTES
 - Local: `python server.py`, then open `http://localhost:8000/jobs?city=Pune&q=analyst`
 - Params: `city` (aliases work: `bangalore` -> Bengaluru), `q` (title contains, any case), `fresher_only` (default `true`)
 - Returns a JSON list of posts, newest first. No dependencies beyond Python 3.
-- Deploy: `vercel.json` + `api/jobs.py` serve the same handler on Vercel at `/jobs`.
+- Deploy: on Vercel, `server.py` exposes the same logic as a plain WSGI `app` (no framework); `api/jobs.py` + `vercel.json` cover the `/api` route.
